@@ -1,22 +1,23 @@
-# context-baton — DEPRECATED
+# context-baton (retired)
 
-> ⚠️ **This marketplace is deprecated as of 2026-05-28.**
+> **Use [wan-huiyan/session-handoff](https://github.com/wan-huiyan/session-handoff) instead.**
+> No further updates will land in this repo.
 >
-> - **session-handoff** has moved to its dedicated home: **[wan-huiyan/session-handoff](https://github.com/wan-huiyan/session-handoff)** (current release: **v1.13**).
-> - **successor-handoff** is no longer maintained as a paired skill — Claude Code's own context handling has matured to the point where its mid-run agent→agent role is no longer load-bearing for typical workflows.
+> If you installed session-handoff from here, remove that copy first:
 >
-> **What to do:**
->
-> ```bash
-> # Uninstall the bundle
-> claude plugin uninstall session-handoff@wan-huiyan-context-baton
->
-> # Install the standalone (current) version
-> claude plugin marketplace add wan-huiyan/session-handoff
-> claude plugin install session-handoff@wan-huiyan-session-handoff
+> ```
+> /plugin uninstall session-handoff@wan-huiyan-context-baton
+> /plugin marketplace add wan-huiyan/session-handoff
+> /plugin install session-handoff@wan-huiyan-session-handoff
 > ```
 >
-> The repo is archived for history. No further updates will land here — point all installs at the standalone repo.
+> This marketplace no longer offers session-handoff. The old copy of its files is
+> still in `plugins/session-handoff/` for reference.
+>
+> **successor-handoff** (handing a long autonomous run from one agent to a fresh
+> one) is frozen at v1.0.0 and has no replacement from this author. It is still
+> listed here, and its file is
+> [`plugins/successor-handoff/SKILL.md`](plugins/successor-handoff/SKILL.md).
 
 ---
 
@@ -26,7 +27,7 @@ This marketplace originally bundled two skills for passing context across bounda
 
 | Skill | Current home |
 |---|---|
-| **session-handoff** | → **[wan-huiyan/session-handoff](https://github.com/wan-huiyan/session-handoff)** (actively maintained) |
+| **session-handoff** | → **[wan-huiyan/session-handoff](https://github.com/wan-huiyan/session-handoff)** (maintained) |
 | **successor-handoff** | This repo (frozen at v1.0.0) |
 
 The pair was useful when Claude Code's mid-run context handling left the agent→agent baton drop to the skill layer. As of mid-2026, that gap has closed enough that the standalone session-handoff repo covers the cases users actually hit.

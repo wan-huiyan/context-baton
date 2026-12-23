@@ -48,7 +48,7 @@ A typical rich session produces artifacts in 3-5 of these 7 buckets simultaneous
 | # | Bucket | Write here when the session produced... | Filename convention |
 |---|--------|------------------------------------------|---------------------|
 | 1 | `docs/decisions/` | An architectural / methodological choice worth preserving (go/no-go, tradeoff, supersession) | `NNNN-kebab-case.md` (ADR — check for duplicate numbers first) |
-| 2 | `docs/runbooks/` | A new rerun / retrain / operational procedure, or updated steps to an existing one | `<verb>_<noun>.md` (e.g. `retrain_propensity.md`, `rerun_guide.md`) |
+| 2 | `docs/runbooks/` | A new rerun / retrain / operational procedure, or updated steps to an existing one | `<verb>_<noun>.md` (e.g. `retrain_model.md`, `rerun_guide.md`) |
 | 3 | `docs/analysis/` | Findings, investigations, diagnostics, discovery write-ups, exploratory analyses | `analysis_<topic>.md`, `discovery_<topic>.md`, `findings_<topic>.md` |
 | 4 | `docs/references/` | New/updated schema, data dictionary, API ref, project-convention doc | `<system>_reference.md`, `data_dictionary.md`, `<topic>_dictionary.md` |
 | 5 | `docs/reviews/` | Review-panel output, peer review, audit report | `review_<topic>.md`, `<topic>_audit_report.md`, `next_stage_<topic>.md` |
@@ -75,10 +75,10 @@ If a session artifact doesn't fit any bucket, surface it to the user — don't i
 ### Phase 0: Label audit (loose mode, blocking-with-escape-hatch)
 
 Before emitting any handoff doc that contains code → human-label tables (e.g.
-`AD — Accepted Fully` Salesforce status codes, HTTP-status legends, enum
+`OK — Approved in full` CRM status codes, HTTP-status legends, enum
 descriptions), run the label audit. This is the **author-side gate** that
 prevents the "predecessor handoff fabricates semantic labels" failure mode
-(see `~/.claude/lessons.md` L-S109b-1 and `axioms.md` § Authoritative Labels).
+(a label remembered instead of looked up, then copied into the next document).
 
 **Run after Phase 1 Step 2 (handoff doc draft) and before any other phase.**
 
@@ -265,13 +265,13 @@ skipped: gh unavailable" in the handoff doc — never block the handoff on it.
     them into separate prompts that can run simultaneously on separate branches.
 
     **File overlap check:** For each task, list the files it will modify. If the sets are disjoint
-    (e.g., `_feature_common/` + `dataform/` vs `cr_client_dashboard/` only), they're safe to parallelize.
+    (e.g., `shared/features/` + `pipelines/` vs `dashboard/` only), they're safe to parallelize.
 
     **Naming convention:** `session_N+1_prompt.md` (primary) + `session_N+1b_[topic]_prompt.md` (parallel).
-    Use a short descriptive suffix like `_insight_card_redesign` or `_cleanup`.
+    Use a short descriptive suffix like `_card_redesign` or `_cleanup`.
 
     **Each parallel prompt must include:**
-    - Its own branch name (e.g., `feat/s71-distance-v6` vs `feat/s71b-insight-redesign`)
+    - Its own branch name (e.g., `feat/s71-search-v2` vs `feat/s71b-card-redesign`)
     - A "Parallel session" section naming the other stream + confirming no file overlap
     - Any shared prerequisites (e.g., "merge PR #N first, then branch from main")
     - Its own guardrails (test count, deploy restrictions)
@@ -446,13 +446,13 @@ or click through 4-8 PRs to know what changed in their product.
     - Optional: any caveat (e.g. "no visible change but cleaner codebase")
 
 32. **Group by venue, not by PR**, when multiple PRs land on the same page.
-    If three PRs all changed `/drivers`, write one `/drivers` recap section
+    If three PRs all changed `/reports`, write one `/reports` recap section
     summarising the net visible delta — not three sequential sections that
     force the user to mentally compose.
 
-33. **Mention the baker / pipeline run if you ran one.** "Baked payload
+33. **Mention the pipeline run if you ran one.** "Data
     refreshed on `<job-name>` — the new labels are live now, not waiting
-    for the nightly bake." This closes the loop on "did the change
+    for the nightly run." This closes the loop on "did the change
     actually reach my eyes" — without it, the user wonders whether they're
     looking at fresh data.
 
@@ -471,7 +471,7 @@ or click through 4-8 PRs to know what changed in their product.
 ```markdown
 ## 🌐 What you'll see in the live dashboard
 
-### <Venue 1, e.g. `/drivers` chevron — `Days Since FAFSA` row>
+### <Venue 1, e.g. `/reports` page — `Signup source` row>
 - **Before:** <what the user used to see>
 - **After:** <what the user sees now>
 - <optional caveat>
@@ -479,7 +479,7 @@ or click through 4-8 PRs to know what changed in their product.
 ### <Venue 2 — group multiple related PRs on the same page together>
 ...
 
-### Baker / pipeline run *(only if you ran one)*
+### Pipeline run *(only if you ran one)*
 <job name> succeeded — <what's now live without waiting>.
 
 ### Notes
@@ -492,7 +492,7 @@ or click through 4-8 PRs to know what changed in their product.
 - ❌ Listing PR numbers + commit SHAs as the structure (that's the handoff doc's job)
 - ❌ Quoting class names, function names, or SQL — user doesn't care
 - ❌ "We shipped 4 PRs" with no per-PR what-they'll-see — useless
-- ❌ Skipping the baker / pipeline run note when one was triggered
+- ❌ Skipping the pipeline run note when one was triggered
 - ❌ Manufacturing user-visible prose for internal-only sessions
 
 **Good signal:** the recap reads like release notes for someone who didn't
